@@ -11,9 +11,11 @@ An interactive, neon Tonnetz (tone network) wrapped around a torus. One HTML fil
 - Diagonals: major thirds (+4)
 - Every triangle is a triad: blue = major, pink = minor. All 12 pitch classes and 24 triads appear.
 
-## Why it sounds good
+## Why triangles, why a donut
 
-Notes sound smooth together when their frequencies form small whole-number ratios, so their waves keep falling back into step. The web's three lines are the simplest ratios after the octave: fifth 3:2, major third 5:4, minor third 6:5. Each triangle's notes are all neighbours, so every pair is consonant (a major triad is about 4:5:6). P, L and R flip a triangle across an edge: two notes stay, one slides by a half or whole step, which is why those chord changes feel smooth. Tap **Why does it sound good?** in the app for the illustrated version.
+A piano orders notes by pitch; this map puts notes next to each other when they sound good together. Up a major third (+4) then a minor third (+3) lands a perfect fifth (+7) above where you started, because 4 + 3 = 7. So C, E and G are all neighbours of each other, which makes a triangle: the C major chord. Neighbouring triangles share two notes, so the P/L/R chord moves change only one note.
+
+There are only 12 notes, so the grid repeats. Four minor thirds bring you back to the same note, so the grid's top and bottom edges match and it rolls into a tube. Twelve fifths bring you back too, so the tube's ends match and it closes into a donut. Tap **Why triangles? Why a donut?** in the app for the illustrated version.
 
 ## Controls
 

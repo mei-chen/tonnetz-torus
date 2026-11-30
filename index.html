@@ -111,6 +111,11 @@ button[aria-pressed="true"] em{color:var(--ink)}
 .why figure{margin:6px 0 8px;border:2px solid var(--ink);border-radius:10px;background:#fffdf7;padding:8px 8px 6px}
 .why figure svg{display:block;width:100%;height:auto}
 .why figcaption{font-size:10.5px;color:var(--dim);line-height:1.45;margin-top:4px}
+.why .obj{font-style:italic;color:var(--dim)}
+.why .small{color:var(--dim);font-size:11px}
+.why th{font-weight:500;font-size:10px;color:var(--dim);text-align:left;padding:0 6px;text-transform:uppercase;letter-spacing:.06em}
+.why th.r,.why td.r{text-align:right}
+.why td.r em{display:block;font-style:normal;font-size:10px;color:var(--dim)}
 .why .now{display:inline-block;background:var(--major3);border:1.5px solid var(--ink);border-radius:6px;padding:0 6px;font-weight:500}
 @media (max-width:720px){
   .why{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));width:auto;top:calc(64px + env(safe-area-inset-top,0px));
@@ -126,36 +131,63 @@ button[aria-pressed="true"] em{color:var(--ink)}
 <header class="hud brand">
   <h1>Tonnetz<span>T²</span></h1>
   <p>12 pitch classes · 24 triads<span class="extra"> · on a torus</span></p>
-  <button class="why-btn" id="whyBtn" aria-expanded="false" aria-controls="why"><b>?</b>Why does it sound good?</button>
+  <button class="why-btn" id="whyBtn" aria-expanded="false" aria-controls="why"><b>?</b>Why triangles? Why a donut?</button>
 </header>
 
 <aside class="card why" id="why" role="dialog" aria-labelledby="whyTitle" hidden>
   <button class="x" id="whyClose" aria-label="Close explanation">×</button>
-  <h2 id="whyTitle">Why it sounds good</h2>
+  <h2 id="whyTitle">Why triangles, why a donut</h2>
+  <p class="obj">"A piano already lays the notes out in order. Why redraw them as triangles, and why roll the picture up?"</p>
+  <p>Because the piano orders notes by pitch, not by how well they sound together. C and C♯ sit side by side and clash. This map does the opposite: two notes are neighbours when they sound good together.</p>
 
-  <h3><i>1</i>Waves that line up</h3>
-  <p>A note is an air vibration at some speed. Two notes sound smooth together when their speeds form a small whole-number ratio, because their waves keep falling back into step. Messy ratios never quite line up, and you hear that as roughness.</p>
-  <p>The three lines on the web are the simplest ratios there are, after the octave (2 : 1):</p>
-  <table>
-    <tr><td><span style="background:var(--fifth)"></span></td><td>perfect fifth</td><td class="r">3 : 2</td><td class="c">C → G</td></tr>
-    <tr><td><span style="background:var(--major3)"></span></td><td>major third</td><td class="r">5 : 4</td><td class="c">C → E</td></tr>
-    <tr><td><span style="background:var(--minor3)"></span></td><td>minor third</td><td class="r">6 : 5</td><td class="c">E → G</td></tr>
-  </table>
+  <h3>Why triangles</h3>
+  <p>The map is built from two kinds of step. Go up a major third, 4 semitones: C to E. Then go up a minor third, 3 semitones: E to G. Now 4 + 3 = 7, and 7 semitones is a perfect fifth, the best-sounding step of all. So G is also one step from C.</p>
+  <p>That means C, E and G are all neighbours of each other. Three points that all touch each other make a triangle. That triangle is the C major chord.</p>
   <figure>
-    <svg id="waves" viewBox="0 0 300 96" role="img" aria-label="Three waves at 4, 5 and 6 cycles meet in step at both ends"></svg>
-    <figcaption>C, E and G vibrate at about 4 : 5 : 6. In the time C makes 4 waves, E makes 5 and G makes 6, and then all three start together again.</figcaption>
+    <svg viewBox="0 0 340 150" role="img" aria-label="C major triangle C E G beside A minor triangle A C E, sharing the edge C to E">
+      <polygon points="130,124 210,30 290,124" fill="#bcd4f3" stroke="none"/>
+      <polygon points="130,124 210,30 50,30" fill="#f8ccd7" stroke="none"/>
+      <g stroke-linecap="round" fill="none">
+        <line x1="130" y1="124" x2="210" y2="30" stroke="#3b3129" stroke-width="5"/><line x1="130" y1="124" x2="210" y2="30" stroke="#f1c46e" stroke-width="3"/>
+        <line x1="210" y1="30" x2="290" y2="124" stroke="#d6789a" stroke-width="3"/>
+        <line x1="130" y1="124" x2="290" y2="124" stroke="#5ca094" stroke-width="3"/>
+        <line x1="50" y1="30" x2="130" y2="124" stroke="#d6789a" stroke-width="3"/>
+        <line x1="50" y1="30" x2="210" y2="30" stroke="#5ca094" stroke-width="3"/>
+      </g>
+      <g font-family="DM Mono, monospace" font-size="11" fill="#3b3129" text-anchor="middle">
+        <text x="160" y="72">+4</text><text x="262" y="72">+3</text><text x="210" y="142">+7</text>
+        <text x="80" y="88">+3</text><text x="130" y="22">+7</text>
+        <text x="210" y="96" font-size="10" fill="#5a6f8c">C major</text><text x="130" y="58" font-size="10" fill="#9a5a6e">A minor</text>
+      </g>
+      <g font-family="DM Mono, monospace" font-size="12" font-weight="500" text-anchor="middle">
+        <circle cx="130" cy="124" r="12" fill="#f5c6a5" stroke="#3b3129" stroke-width="2"/><text x="130" y="128">C</text>
+        <circle cx="210" cy="30" r="12" fill="#bfe6c4" stroke="#3b3129" stroke-width="2"/><text x="210" y="34">E</text>
+        <circle cx="290" cy="124" r="12" fill="#f6d9a6" stroke="#3b3129" stroke-width="2"/><text x="290" y="128">G</text>
+        <circle cx="50" cy="30" r="12" fill="#cfe9d9" stroke="#3b3129" stroke-width="2"/><text x="50" y="34">A</text>
+      </g>
+    </svg>
+    <figcaption>Stack +4 then +3 and you get major (blue). Stack +3 then +4 and you get minor (pink), the triangle pointing the other way. The web holds all 12 major and 12 minor chords.</figcaption>
   </figure>
 
-  <h3><i>2</i>Triangles are chords</h3>
-  <p>The three corners of a triangle are all neighbours, so every pair of notes in it is one of those simple ratios. That makes a major or minor triad, the backbone of most songs.</p>
-  <p>Right now: <span class="now" id="whyNow">C · E · G ≈ 4 : 5 : 6</span></p>
+  <h3>What follows</h3>
+  <p>First, close means consonant. Every edge is a good-sounding pair, and every triangle is a chord.</p>
+  <p>Second, two triangles that share an edge share two notes. In the picture, C major and A minor share C and E. Flipping across that edge is the R move: only G moves, up two semitones to A. P and L are the flips across the other two edges. So a chord change becomes one step to a neighbouring triangle, and harmony turns into distance.</p>
 
-  <h3><i>3</i>Moves are tiny</h3>
-  <p>P, L and R flip the triangle across one of its edges. Two notes stay exactly where they are and only one slides, by a half step or a whole step. Your ear hears the shared notes as continuity and the slide as a change of colour, which is why chains like C → Am → F → Dm feel so smooth.</p>
+  <h3>Why a donut</h3>
+  <p>There are only 12 notes, but a grid of steps goes on forever. So the grid has to repeat.</p>
+  <p>Walk up in minor thirds: C, E♭, F♯, A, and then C again. After 4 steps you are home. So the grid is really just a strip 4 notes tall whose top edge is the same as its bottom edge. Glue those edges and the strip becomes a tube.</p>
+  <p>Now walk along the tube in fifths: C, G, D, A, E, B, and on. After 12 steps you are back on C. So the two ends of the tube are the same too. Glue them and the tube becomes a donut.</p>
+  <table>
+    <tr><th></th><th>step</th><th>size</th><th class="r">back home after</th></tr>
+    <tr><td><span style="background:var(--minor3)"></span></td><td>minor third</td><td>+3</td><td class="r">4 steps <em>around the tube</em></td></tr>
+    <tr><td><span style="background:var(--fifth)"></span></td><td>perfect fifth</td><td>+7</td><td class="r">12 steps <em>around the ring</em></td></tr>
+    <tr><td><span style="background:var(--major3)"></span></td><td>major third</td><td>+4</td><td class="r">3 steps <em>winds diagonally</em></td></tr>
+  </table>
+  <p>The donut is not decoration. It is the shape you get when you take the grid and glue together every place that holds the same note. Each note shows up 4 times on this donut, because the major-third path lands on a different copy of C. Tap a C and watch all four light up.</p>
 
-  <h3><i>4</i>Why a donut</h3>
-  <p>Stack 4 minor thirds and you land on the same note an octave up. 3 major thirds do the same, and so do 12 fifths. The grid repeats in both directions, so its edges join up into a torus.</p>
-  <p style="color:var(--dim);font-size:11px">Small print: 12 perfect 3 : 2 fifths overshoot 7 octaves by about 1.4%. Modern piano tuning spreads that tiny error across all twelve notes, so the loop closes exactly and every key sounds equally in tune.</p>
+  <h3>Why the neighbours sound good at all</h3>
+  <p>Each step is a simple ratio of vibration speeds. A fifth vibrates 3 times for every 2, a major third 5 for every 4, a minor third 6 for every 5. Simple ratios mean the waves fall back into step often, which the ear hears as smooth. The triangle closes here too: 5/4 × 6/5 = 3/2. The same 4 + 3 = 7 that closes the triangle in semitones closes it in sound.</p>
+  <p class="small">One catch. With perfectly pure ratios the loops do not quite close: 12 fifths overshoot by about 1.4%, and 3 major thirds fall short by about 2%. Modern piano tuning spreads those errors evenly across all 12 notes, and that is what lets the donut close exactly.</p>
 </aside>
 
 <aside class="hud legend card" aria-label="Legend">
@@ -282,11 +314,6 @@ function renderReadout() {
   document.getElementById('path').innerHTML = tail.map((h, k) =>
     (k && h.op ? '<span class="op">' + h.op + '</span>' : (k ? '<span>·</span>' : '')) + '<span class="ch">' + label(h) + '</span>'
   ).join(' ');
-  renderWhy();
-}
-function renderWhy() {
-  const ps = triPitches(current).map(p => NAMES[p]).join(' · ');
-  document.getElementById('whyNow').textContent = ps + (current.q === 'M' ? ' ≈ 4 : 5 : 6' : ' ≈ 10 : 12 : 15');
 }
 function applyOp(op) { lastOp = op; setTriad(OPS[op](current), op); }
 
@@ -651,18 +678,6 @@ addEventListener('keydown', e => {
 });
 
 /* ---------- explainer ---------- */
-(function drawWaves() {
-  const svg = document.getElementById('waves'), Wd = 300, x0 = 26, x1 = 270, rows = [['C', 4, 18, '#8cc3b8'], ['E', 5, 48, '#f1c46e'], ['G', 6, 78, '#eda7bb']];
-  let out = `<line x1="${x0}" y1="4" x2="${x0}" y2="92" stroke="#3b3129" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="${x1}" y1="4" x2="${x1}" y2="92" stroke="#3b3129" stroke-width="1.5" stroke-dasharray="3 3"/>`;
-  for (const [name, cyc, y, col] of rows) {
-    let d = '';
-    for (let k = 0; k <= 160; k++) { const x = x0 + (x1 - x0) * k / 160; d += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + (y - 10 * Math.sin(TAU * cyc * k / 160)).toFixed(1); }
-    out += `<path d="${d}" fill="none" stroke="#3b3129" stroke-width="4" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round"/>`;
-    out += `<text x="6" y="${y + 4}" font-family="DM Mono, monospace" font-size="12" font-weight="500" fill="#3b3129">${name}</text>`;
-    out += `<text x="${Wd - 2}" y="${y - 12}" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#85766a">×${cyc}</text>`;
-  }
-  svg.innerHTML = out;
-})();
 const why = document.getElementById('why'), whyBtn = document.getElementById('whyBtn');
 const setWhy = open => { why.hidden = !open; whyBtn.setAttribute('aria-expanded', open); if (open) document.getElementById('whyClose').focus(); };
 whyBtn.addEventListener('click', () => setWhy(why.hidden));
