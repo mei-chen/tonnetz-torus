@@ -104,8 +104,8 @@ button[aria-pressed="true"] em{color:var(--ink)}
 .why .x{position:absolute;top:10px;right:10px;min-width:0;width:30px;height:30px;padding:0;border-radius:50%;font-size:16px;box-shadow:0 2px 0 var(--ink);flex-direction:row;justify-content:center}
 .why table{border-collapse:separate;border-spacing:0 4px;width:100%;margin:2px 0 4px;font-variant-numeric:tabular-nums}
 .why td{padding:2px 6px}
-.why td:first-child{width:14px;padding:0}
-.why td:first-child span{display:block;width:14px;height:7px;border:1.5px solid var(--ink);border-radius:4px}
+.why td.sw{width:14px;padding:0}
+.why td.sw span{display:block;width:14px;height:7px;border:1.5px solid var(--ink);border-radius:4px}
 .why td.r{font-family:var(--display);font-weight:800;font-size:15px;text-align:right}
 .why td.c{color:var(--dim);font-size:11px}
 .why figure{margin:6px 0 8px;border:2px solid var(--ink);border-radius:10px;background:#fffdf7;padding:8px 8px 6px}
@@ -122,6 +122,18 @@ button[aria-pressed="true"] em{color:var(--ink)}
     max-height:none;bottom:calc(90px + env(safe-area-inset-bottom,0px));border-radius:14px;box-shadow:3px 3px 0 var(--ink)}
   .why-btn{margin-top:4px}
 }
+.piano{margin-top:8px}
+.piano svg{display:block;width:min(330px,calc(100vw - 76px));height:auto;touch-action:manipulation;overflow:visible}
+.piano .k{cursor:pointer;stroke:var(--ink);stroke-width:1.5}
+.piano .w{fill:#fffdf7}
+.piano .b{fill:var(--ink)}
+.piano .k.flash{animation:keyFlash .7s ease-out}
+@keyframes keyFlash{0%{fill:#ffd682}}
+.piano .mv{animation:fadeOut 2s ease-in forwards}
+@keyframes fadeOut{0%,60%{opacity:1}100%{opacity:0}}
+.piano text{font-family:var(--mono);fill:var(--ink);pointer-events:none}
+@media (prefers-reduced-motion: reduce){.piano .mv{animation:none}.piano .k.flash{animation:none}}
+@media (max-width:720px){.piano{grid-column:1 / -1;margin-top:4px}.piano svg{width:100%}}
 </style>
 </head>
 <body>
@@ -172,6 +184,7 @@ button[aria-pressed="true"] em{color:var(--ink)}
   <h3>What follows</h3>
   <p>First, close means consonant. Every edge is a good-sounding pair, and every triangle is a chord.</p>
   <p>Second, two triangles that share an edge share two notes. In the picture, C major and A minor share C and E. Flipping across that edge is the R move: only G moves, up two semitones to A. P and L are the flips across the other two edges. So a chord change becomes one step to a neighbouring triangle, and harmony turns into distance.</p>
+  <p>You can see this on the keyboard under the chord name. Press P, L or R and two keys stay down while one slides by one or two semitones. That is the smallest change any chord can make and still be a new chord, which is why these moves sound so smooth.</p>
 
   <h3>Why a donut</h3>
   <p>There are only 12 notes, but a grid of steps goes on forever. So the grid has to repeat.</p>
@@ -179,15 +192,48 @@ button[aria-pressed="true"] em{color:var(--ink)}
   <p>Now walk along the tube in fifths: C, G, D, A, E, B, and on. After 12 steps you are back on C. So the two ends of the tube are the same too. Glue them and the tube becomes a donut.</p>
   <table>
     <tr><th></th><th>step</th><th>size</th><th class="r">back home after</th></tr>
-    <tr><td><span style="background:var(--minor3)"></span></td><td>minor third</td><td>+3</td><td class="r">4 steps <em>around the tube</em></td></tr>
-    <tr><td><span style="background:var(--fifth)"></span></td><td>perfect fifth</td><td>+7</td><td class="r">12 steps <em>around the ring</em></td></tr>
-    <tr><td><span style="background:var(--major3)"></span></td><td>major third</td><td>+4</td><td class="r">3 steps <em>winds diagonally</em></td></tr>
+    <tr><td class="sw"><span style="background:var(--minor3)"></span></td><td>minor third</td><td>+3</td><td class="r">4 steps <em>around the tube</em></td></tr>
+    <tr><td class="sw"><span style="background:var(--fifth)"></span></td><td>perfect fifth</td><td>+7</td><td class="r">12 steps <em>around the ring</em></td></tr>
+    <tr><td class="sw"><span style="background:var(--major3)"></span></td><td>major third</td><td>+4</td><td class="r">3 steps <em>winds diagonally</em></td></tr>
   </table>
   <p>The donut is not decoration. It is the shape you get when you take the grid and glue together every place that holds the same note. Each note shows up 4 times on this donut, because the major-third path lands on a different copy of C. Tap a C and watch all four light up.</p>
 
   <h3>Why the neighbours sound good at all</h3>
-  <p>Each step is a simple ratio of vibration speeds. A fifth vibrates 3 times for every 2, a major third 5 for every 4, a minor third 6 for every 5. Simple ratios mean the waves fall back into step often, which the ear hears as smooth. The triangle closes here too: 5/4 × 6/5 = 3/2. The same 4 + 3 = 7 that closes the triangle in semitones closes it in sound.</p>
-  <p class="small">One catch. With perfectly pure ratios the loops do not quite close: 12 fifths overshoot by about 1.4%, and 3 major thirds fall short by about 2%. Modern piano tuning spreads those errors evenly across all 12 notes, and that is what lets the donut close exactly.</p>
+  <p class="obj">"Fine, the edges are thirds and fifths. But why do those sound good, when C next to C♯ sounds sour?"</p>
+  <p>A string never vibrates at just one speed. A C at 100 vibrations a second also rings at 200, 300, 400 and up, each one quieter. These are its harmonics, and every pitched instrument has them.</p>
+  <p>Two notes sound smooth when their harmonics land on the same speeds. When two harmonics land close but miss, they wobble against each other at the difference between them. The ear hears that wobble, called beating, as roughness.</p>
+  <figure>
+    <svg id="comb" viewBox="0 0 340 128" role="img" aria-label="Harmonics of C, G and C sharp. G's harmonics land exactly on every third harmonic of C; C sharp's land near C's and miss by more each time."></svg>
+    <figcaption>G's harmonics land exactly on every third one of C's (green). C♯'s land near C's but miss, and the miss grows each time (pink). Every near miss beats.</figcaption>
+  </figure>
+  <p>The ratio of the two speeds says how soon they meet. A fifth is 3/2: G vibrates 3 times for every 2 of C, so they first share C's 3rd harmonic. The bigger number in the ratio is that meeting point. Small number, early meeting, smooth sound.</p>
+  <table>
+    <tr><th>step</th><th>semis</th><th>ratio</th><th class="r">first meet</th></tr>
+    <tr><td>octave</td><td>12</td><td>2/1</td><td class="r">2nd</td></tr>
+    <tr><td>fifth</td><td>7</td><td>3/2</td><td class="r">3rd</td></tr>
+    <tr><td>fourth</td><td>5</td><td>4/3</td><td class="r">4th</td></tr>
+    <tr><td>major third</td><td>4</td><td>5/4</td><td class="r">5th</td></tr>
+    <tr><td>minor third</td><td>3</td><td>6/5</td><td class="r">6th</td></tr>
+    <tr><td>whole step</td><td>2</td><td>9/8</td><td class="r">9th</td></tr>
+    <tr><td>half step</td><td>1</td><td>16/15</td><td class="r">16th</td></tr>
+  </table>
+  <p>The web's three edges are the fifth, the major third and the minor third. Those are the smoothest steps on the list once you set aside the octave, which gives the same note name, and the fourth, which is the fifth turned upside down. So the web is built from exactly the best-sounding steps there are.</p>
+  <p>The triangle closes in sound too: 5/4 × 6/5 = 3/2. The same 4 + 3 = 7 that closes it in semitones closes it in ratios.</p>
+
+  <h3>Why a major chord sounds so settled</h3>
+  <p>Stack the ratios. C to E is 5/4 and E to G is 6/5. Call C 4 and you get C : E : G = 4 : 5 : 6. Those are harmonics 4, 5 and 6 of a single C two octaves lower. A major chord is a slice of one note's own harmonics, so the ear can hear the three notes as one sound.</p>
+  <p>Minor stacks the same two steps in the other order, 6/5 then 5/4. That gives 10 : 12 : 15. The numbers are bigger, so the shared root is much lower and fainter. Same ingredients, less agreement. That is a large part of why minor sounds darker and less settled.</p>
+
+  <h3>Why 12 notes, and why the donut closes</h3>
+  <p>The donut only closes if 12 fifths land exactly back on a C. With pure ratios they do not. (3/2)<sup>12</sup> is 129.7, while 7 octaves is 2<sup>7</sup> = 128. The overshoot is 1.4%, about a quarter of a semitone.</p>
+  <p>Pianos fix this by cheating a little on every step. Equal temperament makes each semitone exactly the 12th root of 2, so 12 of anything closes perfectly. The cost is that each interval sits slightly off its pure ratio. A cent is a hundredth of a semitone.</p>
+  <table>
+    <tr><th>step</th><th>pure</th><th>piano</th><th class="r">off by</th></tr>
+    <tr><td>fifth</td><td>1.500</td><td>1.498</td><td class="r">−2 cents</td></tr>
+    <tr><td>major third</td><td>1.250</td><td>1.260</td><td class="r">+14 cents</td></tr>
+    <tr><td>minor third</td><td>1.200</td><td>1.189</td><td class="r">−16 cents</td></tr>
+  </table>
+  <p>The fifth is almost perfect. The thirds are off enough that a trained ear can hear a slow shimmer in them. That shimmer is the price of a donut that closes: 12 notes, every key equally usable, every loop exact. The synth here uses the same tuning.</p>
 </aside>
 
 <aside class="hud legend card" aria-label="Legend">
@@ -202,6 +248,7 @@ button[aria-pressed="true"] em{color:var(--ink)}
   <div id="chord">C<small>major</small></div>
   <div id="notes">C · E · G</div>
   <div id="path"></div>
+  <div class="piano"><svg id="pianoSvg" role="img" aria-label="Keyboard: the keys of the current chord are lit"></svg></div>
 </section>
 
 <div class="hint">drag to orbit · scroll to zoom<br>tap a node or a triangle<br><kbd>P</kbd> <kbd>L</kbd> <kbd>R</kbd> <kbd>space</kbd> walk <kbd>U</kbd> unroll</div>
@@ -300,7 +347,12 @@ const triPitches = c => [c.root, mod(c.root + (c.q === 'M' ? 4 : 3), 12), mod(c.
 const label = c => NAMES[c.root] + (c.q === 'm' ? 'm' : '');
 
 function setTriad(c, op) {
+  const prev = voices;
   current = c;
+  voices = revoice(prev, c, op);
+  const gone = prev.filter(m => !voices.includes(m)), came = voices.filter(m => !prev.includes(m));
+  moved = op && gone.length === 1 && came.length === 1 ? { from: gone[0], to: came[0] } : null;
+  renderPiano();
   history.push({ root: c.root, q: c.q, t: performance.now(), op });
   if (history.length > 40) history.shift();
   renderReadout();
@@ -316,6 +368,79 @@ function renderReadout() {
   ).join(' ');
 }
 function applyOp(op) { lastOp = op; setTriad(OPS[op](current), op); }
+
+/* ---------- voicing + piano ---------- */
+const PLO = 48, PHI = 72, WK = 20, TOPY = 24;      // two octaves, C3..B4
+const BLACK = [1, 3, 6, 8, 10];
+const nearestMidi = (pc, ref) => { const r = Math.round(ref); let d = mod(pc - r, 12); if (d > 6) d -= 12; return r + d; };
+// keep common tones where they are and slide the one changed note to its nearest key (voice leading)
+function revoice(prev, c, op) {
+  const pcs = triPitches(c);
+  let v = null;
+  if (op && prev) {
+    v = prev.map(m => pcs.includes(m % 12) ? m : null);
+    const newPc = pcs.find(p => !prev.some(m => m % 12 === p)), i = v.indexOf(null);
+    if (i >= 0 && newPc != null) v[i] = nearestMidi(newPc, prev[i]);
+  }
+  if (!v || v.includes(null) || Math.max(...v) - Math.min(...v) > 11 || Math.min(...v) < PLO + 3 || Math.max(...v) >= PHI - 3) {
+    const cen = prev ? Math.min(64, Math.max(56, prev.reduce((a, b) => a + b, 0) / 3)) : 60;
+    v = pcs.map(p => nearestMidi(p, cen));
+  }
+  return v.sort((a, b) => a - b);
+}
+let voices = revoice(null, current, null), moved = null;
+const pianoSvg = document.getElementById('pianoSvg');
+let KH, BH, keyEls = {}, keyCX = {}, pianoNarrow = null;
+function buildPiano() {
+  pianoNarrow = NARROW();
+  KH = pianoNarrow ? 44 : 60; BH = Math.round(KH * 0.6);
+  let w = 0, whites = '', blacks = '';
+  for (let m = PLO; m < PHI; m++) {
+    if (!BLACK.includes(m % 12)) { const x = w * WK; whites += `<rect class="k w" data-m="${m}" x="${x + 0.75}" y="${TOPY}" width="${WK - 1.5}" height="${KH}" rx="3"/>`; keyCX[m] = x + WK / 2; w++; }
+    else { const x = w * WK - 6; blacks += `<rect class="k b" data-m="${m}" x="${x}" y="${TOPY}" width="12" height="${BH}" rx="2"/>`; keyCX[m] = x + 6; }
+  }
+  pianoSvg.setAttribute('viewBox', `0 -2 ${w * WK} ${TOPY + KH + 16}`);
+  pianoSvg.innerHTML = whites + blacks + '<g id="pianoMarks"></g>';
+  keyEls = {};
+  pianoSvg.querySelectorAll('.k').forEach(el => keyEls[+el.dataset.m] = el);
+  renderPiano();
+}
+const ARC = { 3: ['#d6789a', ''], 4: ['#d6a03c', ''], 5: ['#5ca094', '3 3'] };   // minor third, major third, fourth (= fifth upside down)
+function renderPiano() {
+  for (const m in keyEls) keyEls[m].style.fill = '';
+  for (const m of voices) keyEls[m].style.fill = `hsl(${mod(m * 7, 12) * 30},85%,76%)`;
+  let g = '';
+  // arcs between neighbouring chord tones, labelled with their size in semitones
+  for (let k = 0; k < 2; k++) {
+    const a = voices[k], b = voices[k + 1], d = b - a, [col, dash] = ARC[d] || ['#85766a', '2 2'];
+    const xa = keyCX[a], xb = keyCX[b], xm = (xa + xb) / 2, y0 = TOPY - 2;
+    g += `<path d="M${xa},${y0} Q${xm},${y0 - 22} ${xb},${y0}" fill="none" stroke="${col}" stroke-width="2.4" stroke-dasharray="${dash}" stroke-linecap="round"/>`;
+    g += `<rect x="${xm - 10}" y="${y0 - 19}" width="20" height="12" rx="4" fill="#fbf6ec" stroke="${col}" stroke-width="1.5"/>`;
+    g += `<text x="${xm}" y="${y0 - 10}" font-size="9" text-anchor="middle" font-weight="500">+${d}</text>`;
+  }
+  // note names under the keys, root in bold
+  for (const m of voices) g += `<text x="${keyCX[m]}" y="${TOPY + KH + 11}" font-size="9" text-anchor="middle" font-weight="${m % 12 === current.root ? 700 : 400}">${NAMES[m % 12]}</text>`;
+  // the one note that moved on a P/L/R step: a ghost of where it was and an arrow to where it went
+  if (moved) {
+    const { from, to } = moved, isB = BLACK.includes(from % 12);
+    const fx = keyCX[from], tx = keyCX[to], ay = TOPY + KH - 9, dir = Math.sign(tx - fx);
+    g += `<g class="mv"><rect x="${fx - (isB ? 6 : WK / 2 - 0.75)}" y="${TOPY}" width="${isB ? 12 : WK - 1.5}" height="${isB ? BH : KH}" rx="3" fill="rgba(59,49,41,.22)" stroke="#3b3129" stroke-width="1.5" stroke-dasharray="3 2"/>`;
+    g += `<path d="M${fx},${ay} L${tx - dir * 3},${ay}" stroke="#3b3129" stroke-width="2.2" stroke-linecap="round"/><path d="M${tx - dir * 6},${ay - 4} L${tx},${ay} L${tx - dir * 6},${ay + 4}" fill="#3b3129"/>`;
+    g += `<text x="${Math.max(fx, tx) + 5}" y="${ay + 3}" font-size="9" font-weight="700">${to > from ? '+' : '−'}${Math.abs(to - from)}</text></g>`;
+  }
+  document.getElementById('pianoMarks').innerHTML = g;
+}
+function pianoFlash(pc) {
+  for (const m in keyEls) if (m % 12 === pc) { const el = keyEls[m]; el.classList.remove('flash'); void el.getBBox(); el.classList.add('flash'); }
+}
+pianoSvg.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.k'); if (!el) return;
+  const m = +el.dataset.m;
+  flashPitch = m % 12; flashT = performance.now();
+  pianoFlash(m % 12); playMidi(m);
+});
+addEventListener('resize', () => { if (NARROW() !== pianoNarrow) buildPiano(); });
+buildPiano();
 
 /* ---------- audio ---------- */
 let AC = null, out = null;
@@ -354,11 +479,12 @@ function playTriad(c) {
   if (!ensureAudio()) return;
   const t = AC.currentTime + 0.01;
   tone(36 + c.root, t, 1.8, 0.16);
-  triPitches(c).forEach((p, k) => tone(55 + mod(p + 5, 12), t + k * 0.028, 1.5, 0.1));
+  voices.forEach((m, k) => tone(m, t + k * 0.028, 1.5, 0.1));
 }
-function playNote(p) {
+function playNote(p) { playMidi(60 + p); }
+function playMidi(m) {
   if (!ensureAudio()) return;
-  tone(60 + p, AC.currentTime + 0.01, 1.2, 0.16);
+  tone(m, AC.currentTime + 0.01, 1.2, 0.16);
 }
 
 /* ---------- render ---------- */
@@ -646,7 +772,7 @@ const endDrag = e => {
   drag = null; cv.classList.remove('dragging');
   if (!wasClick) return;
   const n = pickNode(e.clientX, e.clientY);
-  if (n) { flashPitch = n.pc; flashT = performance.now(); playNote(n.pc); return; }
+  if (n) { flashPitch = n.pc; flashT = performance.now(); pianoFlash(n.pc); playNote(n.pc); return; }
   const t = pickTri(e.clientX, e.clientY);
   if (t) { lastOp = null; setTriad(tri(t.root, t.q), null); }
 };
@@ -678,6 +804,20 @@ addEventListener('keydown', e => {
 });
 
 /* ---------- explainer ---------- */
+// harmonics comb: G lines up with C every 3rd harmonic, C# keeps just missing
+(() => {
+  const X = f => 52 + f * 0.235, rows = [['G', 150, 26, 8], ['C', 100, 60, 12], ['C♯', 1600 / 15, 94, 11]];
+  let g = `<line x1="${X(0)}" y1="114" x2="${X(1200)}" y2="114" stroke="#c9bba8" stroke-width="1"/>`;
+  for (const f of [0, 300, 600, 900, 1200]) g += `<text x="${X(f)}" y="125" font-size="8" fill="#85766a" text-anchor="middle">${f}</text>`;
+  for (let k = 1; k <= 8; k++) if ((150 * k) % 100 === 0) g += `<line x1="${X(150 * k)}" y1="26" x2="${X(150 * k)}" y2="60" stroke="#5ca094" stroke-width="5" stroke-linecap="round" opacity=".55"/>`;
+  for (let k = 1; k <= 11; k++) g += `<line x1="${X(100 * k)}" y1="67" x2="${X(1600 * k / 15)}" y2="87" stroke="#d6789a" stroke-width="2" stroke-linecap="round"/>`;
+  for (const [n, f0, y, cnt] of rows) {
+    g += `<text x="4" y="${y + 3}" font-size="11" font-weight="500" fill="#3b3129">${n}</text><text x="22" y="${y + 3}" font-size="8" fill="#85766a">${Math.round(f0)}</text>`;
+    for (let k = 1; k <= cnt; k++) g += `<line x1="${X(f0 * k)}" y1="${y - 7}" x2="${X(f0 * k)}" y2="${y + 7}" stroke="#3b3129" stroke-width="${k === 1 ? 3 : 1.6}" stroke-linecap="round"/>`;
+  }
+  const comb = document.getElementById('comb');
+  comb.innerHTML = `<g font-family="DM Mono, monospace">${g}</g>`;
+})();
 const why = document.getElementById('why'), whyBtn = document.getElementById('whyBtn');
 // desktop: hang the panel just under the legend and stop it above the dock
 function placeWhy() {

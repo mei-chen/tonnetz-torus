@@ -17,6 +17,10 @@ A piano orders notes by pitch; this map puts notes next to each other when they 
 
 There are only 12 notes, so the grid repeats. Four minor thirds bring you back to the same note, so the grid's top and bottom edges match and it rolls into a tube. Twelve fifths bring you back too, so the tube's ends match and it closes into a donut. Tap **Why triangles? Why a donut?** in the app for the illustrated version.
 
+The explainer also covers why these steps sound good: a fifth (3/2) and the two thirds (5/4, 6/5) are the simplest frequency ratios after the octave and the fourth, so their harmonics line up early. A major chord is 4 : 5 : 6, a slice of one note's harmonic series. It also covers why equal temperament is what lets the donut close.
+
+The keyboard under the chord name shows the notes that are sounding. Chords are voice-led: on each P, L or R, two keys stay down and one slides by one or two semitones.
+
 ## Controls
 
 | Input | Does |
@@ -28,6 +32,7 @@ There are only 12 notes, so the grid repeats. Four minor thirds bring you back t
 | `Space` | Random P/L/R walk |
 | `U` | Unroll the torus into the flat Tonnetz |
 | `M` | Sound on/off |
+| Tap a piano key | Play that note and light up its copies on the torus |
 | `?` | Open the explainer |
 
 ## Run locally
