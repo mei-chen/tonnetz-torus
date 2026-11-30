@@ -92,6 +92,31 @@ button[aria-pressed="true"] em{color:var(--ink)}
   .brand p{max-width:170px}
   .brand p .extra{display:none}
 }
+.why-btn{flex-direction:row;align-self:flex-start;gap:6px;min-width:0;margin-top:6px;padding:4px 11px 4px 5px;border-radius:999px;font-size:11px;box-shadow:2px 2px 0 var(--ink);background:var(--card)}
+.why-btn b{font-size:12px;width:18px;height:18px;line-height:15px;border:1.5px solid var(--ink);border-radius:50%;background:var(--major3);text-align:center}
+.why-btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.why{position:fixed;z-index:5;top:calc(132px + env(safe-area-inset-top,0px));right:calc(20px + env(safe-area-inset-right,0px));width:min(360px,calc(100vw - 40px));
+  max-height:calc(100% - 260px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;padding:16px 18px 14px;font-size:12.5px;line-height:1.55}
+.why h2{margin:0 0 2px;font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.01em;text-wrap:balance}
+.why h3{margin:14px 0 4px;font-family:var(--display);font-weight:800;font-size:15px;display:flex;align-items:center;gap:7px}
+.why h3 i{font-style:normal;font-family:var(--mono);font-size:10px;font-weight:500;border:1.5px solid var(--ink);border-radius:6px;padding:0 5px;background:var(--fifth)}
+.why p{margin:0 0 6px;max-width:62ch}
+.why .x{position:absolute;top:10px;right:10px;min-width:0;width:30px;height:30px;padding:0;border-radius:50%;font-size:16px;box-shadow:0 2px 0 var(--ink);flex-direction:row;justify-content:center}
+.why table{border-collapse:separate;border-spacing:0 4px;width:100%;margin:2px 0 4px;font-variant-numeric:tabular-nums}
+.why td{padding:2px 6px}
+.why td:first-child{width:14px;padding:0}
+.why td:first-child span{display:block;width:14px;height:7px;border:1.5px solid var(--ink);border-radius:4px}
+.why td.r{font-family:var(--display);font-weight:800;font-size:15px;text-align:right}
+.why td.c{color:var(--dim);font-size:11px}
+.why figure{margin:6px 0 8px;border:2px solid var(--ink);border-radius:10px;background:#fffdf7;padding:8px 8px 6px}
+.why figure svg{display:block;width:100%;height:auto}
+.why figcaption{font-size:10.5px;color:var(--dim);line-height:1.45;margin-top:4px}
+.why .now{display:inline-block;background:var(--major3);border:1.5px solid var(--ink);border-radius:6px;padding:0 6px;font-weight:500}
+@media (max-width:720px){
+  .why{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));width:auto;top:calc(64px + env(safe-area-inset-top,0px));
+    max-height:none;bottom:calc(90px + env(safe-area-inset-bottom,0px));border-radius:14px;box-shadow:3px 3px 0 var(--ink)}
+  .why-btn{margin-top:4px}
+}
 </style>
 </head>
 <body>
@@ -101,7 +126,37 @@ button[aria-pressed="true"] em{color:var(--ink)}
 <header class="hud brand">
   <h1>Tonnetz<span>T²</span></h1>
   <p>12 pitch classes · 24 triads<span class="extra"> · on a torus</span></p>
+  <button class="why-btn" id="whyBtn" aria-expanded="false" aria-controls="why"><b>?</b>Why does it sound good?</button>
 </header>
+
+<aside class="card why" id="why" role="dialog" aria-labelledby="whyTitle" hidden>
+  <button class="x" id="whyClose" aria-label="Close explanation">×</button>
+  <h2 id="whyTitle">Why it sounds good</h2>
+
+  <h3><i>1</i>Waves that line up</h3>
+  <p>A note is an air vibration at some speed. Two notes sound smooth together when their speeds form a small whole-number ratio, because their waves keep falling back into step. Messy ratios never quite line up, and you hear that as roughness.</p>
+  <p>The three lines on the web are the simplest ratios there are, after the octave (2 : 1):</p>
+  <table>
+    <tr><td><span style="background:var(--fifth)"></span></td><td>perfect fifth</td><td class="r">3 : 2</td><td class="c">C → G</td></tr>
+    <tr><td><span style="background:var(--major3)"></span></td><td>major third</td><td class="r">5 : 4</td><td class="c">C → E</td></tr>
+    <tr><td><span style="background:var(--minor3)"></span></td><td>minor third</td><td class="r">6 : 5</td><td class="c">E → G</td></tr>
+  </table>
+  <figure>
+    <svg id="waves" viewBox="0 0 300 96" role="img" aria-label="Three waves at 4, 5 and 6 cycles meet in step at both ends"></svg>
+    <figcaption>C, E and G vibrate at about 4 : 5 : 6. In the time C makes 4 waves, E makes 5 and G makes 6, and then all three start together again.</figcaption>
+  </figure>
+
+  <h3><i>2</i>Triangles are chords</h3>
+  <p>The three corners of a triangle are all neighbours, so every pair of notes in it is one of those simple ratios. That makes a major or minor triad, the backbone of most songs.</p>
+  <p>Right now: <span class="now" id="whyNow">C · E · G ≈ 4 : 5 : 6</span></p>
+
+  <h3><i>3</i>Moves are tiny</h3>
+  <p>P, L and R flip the triangle across one of its edges. Two notes stay exactly where they are and only one slides, by a half step or a whole step. Your ear hears the shared notes as continuity and the slide as a change of colour, which is why chains like C → Am → F → Dm feel so smooth.</p>
+
+  <h3><i>4</i>Why a donut</h3>
+  <p>Stack 4 minor thirds and you land on the same note an octave up. 3 major thirds do the same, and so do 12 fifths. The grid repeats in both directions, so its edges join up into a torus.</p>
+  <p style="color:var(--dim);font-size:11px">Small print: 12 perfect 3 : 2 fifths overshoot 7 octaves by about 1.4%. Modern piano tuning spreads that tiny error across all twelve notes, so the loop closes exactly and every key sounds equally in tune.</p>
+</aside>
 
 <aside class="hud legend card" aria-label="Legend">
   <div class="row" style="color:var(--fifth)"><i style="background:currentColor"></i><b style="font-weight:400;color:var(--ink)">perfect fifth</b><span>+7</span></div>
@@ -227,6 +282,11 @@ function renderReadout() {
   document.getElementById('path').innerHTML = tail.map((h, k) =>
     (k && h.op ? '<span class="op">' + h.op + '</span>' : (k ? '<span>·</span>' : '')) + '<span class="ch">' + label(h) + '</span>'
   ).join(' ');
+  renderWhy();
+}
+function renderWhy() {
+  const ps = triPitches(current).map(p => NAMES[p]).join(' · ');
+  document.getElementById('whyNow').textContent = ps + (current.q === 'M' ? ' ≈ 4 : 5 : 6' : ' ≈ 10 : 12 : 15');
 }
 function applyOp(op) { lastOp = op; setTriad(OPS[op](current), op); }
 
@@ -589,6 +649,25 @@ addEventListener('keydown', e => {
   else if (k === 'u') toggleUnroll();
   else if (k === 'm') toggleSound();
 });
+
+/* ---------- explainer ---------- */
+(function drawWaves() {
+  const svg = document.getElementById('waves'), Wd = 300, x0 = 26, x1 = 270, rows = [['C', 4, 18, '#8cc3b8'], ['E', 5, 48, '#f1c46e'], ['G', 6, 78, '#eda7bb']];
+  let out = `<line x1="${x0}" y1="4" x2="${x0}" y2="92" stroke="#3b3129" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="${x1}" y1="4" x2="${x1}" y2="92" stroke="#3b3129" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  for (const [name, cyc, y, col] of rows) {
+    let d = '';
+    for (let k = 0; k <= 160; k++) { const x = x0 + (x1 - x0) * k / 160; d += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + (y - 10 * Math.sin(TAU * cyc * k / 160)).toFixed(1); }
+    out += `<path d="${d}" fill="none" stroke="#3b3129" stroke-width="4" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round"/>`;
+    out += `<text x="6" y="${y + 4}" font-family="DM Mono, monospace" font-size="12" font-weight="500" fill="#3b3129">${name}</text>`;
+    out += `<text x="${Wd - 2}" y="${y - 12}" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#85766a">×${cyc}</text>`;
+  }
+  svg.innerHTML = out;
+})();
+const why = document.getElementById('why'), whyBtn = document.getElementById('whyBtn');
+const setWhy = open => { why.hidden = !open; whyBtn.setAttribute('aria-expanded', open); if (open) document.getElementById('whyClose').focus(); };
+whyBtn.addEventListener('click', () => setWhy(why.hidden));
+document.getElementById('whyClose').addEventListener('click', () => { setWhy(false); whyBtn.focus(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !why.hidden) { setWhy(false); whyBtn.focus(); } if (e.key === '?') setWhy(why.hidden); });
 
 renderReadout();
 requestAnimationFrame(frame);
