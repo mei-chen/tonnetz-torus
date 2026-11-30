@@ -679,7 +679,16 @@ addEventListener('keydown', e => {
 
 /* ---------- explainer ---------- */
 const why = document.getElementById('why'), whyBtn = document.getElementById('whyBtn');
-const setWhy = open => { why.hidden = !open; whyBtn.setAttribute('aria-expanded', open); if (open) document.getElementById('whyClose').focus(); };
+// desktop: hang the panel just under the legend and stop it above the dock
+function placeWhy() {
+  if (NARROW()) { why.style.top = why.style.maxHeight = ''; return; }
+  const top = document.querySelector('.legend').getBoundingClientRect().bottom + 20;
+  const bottom = document.querySelector('.dock').getBoundingClientRect().top - 20;
+  why.style.top = top + 'px';
+  why.style.maxHeight = Math.max(160, bottom - top) + 'px';
+}
+addEventListener('resize', placeWhy);
+const setWhy = open => { why.hidden = !open; if (open) placeWhy(); whyBtn.setAttribute('aria-expanded', open); if (open) document.getElementById('whyClose').focus(); };
 whyBtn.addEventListener('click', () => setWhy(why.hidden));
 document.getElementById('whyClose').addEventListener('click', () => { setWhy(false); whyBtn.focus(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !why.hidden) { setWhy(false); whyBtn.focus(); } if (e.key === '?') setWhy(why.hidden); });
