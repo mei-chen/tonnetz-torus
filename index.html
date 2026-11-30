@@ -6,73 +6,72 @@
 <title>Tonnetz Torus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one full-bleed orbital canvas; HUD glass panels pinned to the corners, a control dock along the bottom. Single dark world by design. */
+/* Layout: one full-bleed canvas holding a solid, clay-like torus on warm paper; chunky outlined cards pinned to the corners, a control dock along the bottom. Single light world by design. */
 :root{
-  --void:#03050b;
-  --ink:#d9ecff;
-  --dim:#7189ab;
-  --fifth:#5cf0ff;     /* perfect fifth axis, +7 */
-  --minor3:#ff5ccf;    /* minor third axis, +3 */
-  --major3:#ffc45c;    /* major third axis, +4 */
-  --panel:rgba(9,15,30,.66);
-  --line:rgba(130,180,255,.2);
-  --display:"Chakra Petch","Eurostile","Bank Gothic",ui-sans-serif,system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  color-scheme:dark;
+  --paper:#efe5d3;
+  --card:#fbf6ec;
+  --ink:#3b3129;
+  --dim:#85766a;
+  --fifth:#8cc3b8;     /* perfect fifth axis, +7  (sage) */
+  --minor3:#eda7bb;    /* minor third axis, +3   (rose) */
+  --major3:#f1c46e;    /* major third axis, +4   (butter) */
+  --blue:#a9c7ec;      /* major faces */
+  --pink:#f3bdcb;      /* minor faces */
+  --display:"Bricolage Grotesque","Avenir Next",ui-rounded,system-ui,sans-serif;
+  --mono:"DM Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
 }
 html,body{height:100%}
-body{background:var(--void);color:var(--ink);overflow:hidden;font-family:var(--mono);font-size:13px}
+body{background:var(--paper);color:var(--ink);overflow:hidden;font-family:var(--mono);font-size:13px}
 #stage{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
 #stage.dragging{cursor:grabbing}
 #stage.pointing{cursor:pointer}
-.scan{position:fixed;inset:0;pointer-events:none;background:
-  repeating-linear-gradient(to bottom,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),
-  radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
 .hud{position:fixed;pointer-events:none;display:flex;flex-direction:column;gap:6px}
 .hud > *{pointer-events:auto}
 .brand{top:calc(18px + env(safe-area-inset-top,0px));left:calc(20px + env(safe-area-inset-left,0px))}
-.brand h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(22px,3.2vw,34px);letter-spacing:.14em;line-height:1;text-transform:uppercase;
-  background:linear-gradient(90deg,var(--fifth),var(--minor3));-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand p{margin:0;color:var(--dim);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.legend{top:calc(18px + env(safe-area-inset-top,0px));right:calc(20px + env(safe-area-inset-right,0px));
-  background:var(--panel);border:1px solid var(--line);padding:10px 12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:11px;gap:5px;
-  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
-.legend .row{display:flex;align-items:center;gap:8px;color:var(--ink)}
-.legend .row i{width:22px;height:2px;display:inline-block;box-shadow:0 0 6px currentColor}
+.brand h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(28px,4vw,44px);letter-spacing:-.02em;line-height:1;color:var(--ink)}
+.brand h1 span{display:inline-block;background:var(--major3);border:2px solid var(--ink);border-radius:10px;padding:0 .18em;margin-left:.12em;box-shadow:3px 3px 0 var(--ink);font-size:.62em;vertical-align:.18em;letter-spacing:0}
+.brand p{margin:0;color:var(--dim);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.legend{top:calc(18px + env(safe-area-inset-top,0px));right:calc(20px + env(safe-area-inset-right,0px));padding:10px 12px;font-size:11px;gap:6px}
+.legend .row{display:flex;align-items:center;gap:8px}
+.legend .row i{width:24px;height:8px;border-radius:4px;border:1.5px solid var(--ink);display:inline-block}
 .legend .row span{color:var(--dim);margin-left:auto;padding-left:10px;font-variant-numeric:tabular-nums}
-.legend .faces{display:flex;gap:10px;color:var(--dim);margin-top:3px;padding-top:6px;border-top:1px solid var(--line)}
-.legend .faces b{font-weight:500;display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
-.readout{left:calc(20px + env(safe-area-inset-left,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));max-width:min(420px,calc(100vw - 40px))}
-.readout .lbl{color:var(--dim);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
-#chord{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,58px);line-height:1;letter-spacing:.04em;color:#fff;text-shadow:0 0 18px rgba(255,196,92,.55)}
-#chord small{font-size:.42em;letter-spacing:.18em;color:var(--major3);margin-left:.35em;text-transform:uppercase;text-shadow:none}
-#notes{font-size:15px;letter-spacing:.3em;color:var(--ink)}
+.legend .faces{display:flex;gap:12px;color:var(--dim);margin-top:2px;padding-top:7px;border-top:2px dashed rgba(59,49,41,.18)}
+.legend .faces b{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-2px;border:1.5px solid var(--ink);border-radius:3px}
+.readout{left:calc(20px + env(safe-area-inset-left,0px));bottom:calc(98px + env(safe-area-inset-bottom,0px));max-width:min(420px,calc(100vw - 40px));padding:12px 16px 12px}
+.readout .lbl{color:var(--dim);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+#chord{font-family:var(--display);font-weight:800;font-size:clamp(38px,6vw,60px);line-height:1;letter-spacing:-.02em;display:flex;align-items:center;gap:.25em}
+#chord small{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;padding:2px 10px;background:var(--blue)}
+#chord small.minor{background:var(--pink)}
+#notes{font-size:15px;letter-spacing:.24em}
 #path{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:11px;color:var(--dim);min-height:18px}
-#path .op{color:var(--fifth);font-weight:500}
+#path .op{color:var(--ink);font-weight:500;background:var(--fifth);border-radius:4px;padding:0 4px}
 #path .ch{color:var(--ink)}
-#path .ch:last-child{color:var(--major3)}
-.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;justify-content:center;
-  max-width:calc(100vw - 32px);background:var(--panel);border:1px solid var(--line);padding:8px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
-.dock .sep{width:1px;background:var(--line)}
-button{font:inherit;color:var(--ink);background:rgba(92,240,255,.05);border:1px solid var(--line);padding:6px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:52px;transition:background .15s,border-color .15s,box-shadow .15s}
-button b{font-family:var(--display);font-size:18px;line-height:1.1;font-weight:700}
-button em{font-style:normal;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-button:hover{background:rgba(92,240,255,.13);border-color:rgba(92,240,255,.55)}
-button:focus-visible{outline:2px solid var(--fifth);outline-offset:2px}
-button[aria-pressed="true"]{background:rgba(255,196,92,.16);border-color:var(--major3);box-shadow:0 0 14px rgba(255,196,92,.25) inset}
-button[aria-pressed="true"] em{color:var(--major3)}
-.hint{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(98px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-align:right;pointer-events:none;line-height:1.7}
-.hint kbd{font-family:var(--mono);color:var(--ink);border:1px solid var(--line);padding:0 4px}
-#tip{position:fixed;pointer-events:none;background:var(--panel);border:1px solid var(--line);padding:4px 8px;font-size:11px;white-space:nowrap;transform:translate(14px,14px);color:var(--ink)}
+#path .ch:last-child{background:var(--major3);border-radius:4px;padding:0 4px}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 32px);padding:8px}
+.dock .sep{width:2px;background:rgba(59,49,41,.15);border-radius:2px}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:10px;box-shadow:0 3px 0 var(--ink);padding:5px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;min-width:56px;transition:transform .08s,box-shadow .08s,background .15s}
+button b{font-family:var(--display);font-size:20px;line-height:1.1;font-weight:800}
+button em{font-style:normal;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+#bP{background:#fde7ee}#bL{background:#e3f1ee}#bR{background:#fdf1d8}
+button:hover{background:#fff}
+button:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button[aria-pressed="true"]{background:var(--major3);transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+button[aria-pressed="true"] em{color:var(--ink)}
+.hint{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(98px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:10px;letter-spacing:.08em;text-transform:uppercase;text-align:right;pointer-events:none;line-height:1.9}
+.hint kbd{font-family:var(--mono);color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:4px;box-shadow:0 2px 0 var(--ink);padding:0 4px}
+#tip{position:fixed;pointer-events:none;padding:4px 9px;font-size:11px;white-space:nowrap;transform:translate(14px,14px);border-radius:8px;box-shadow:3px 3px 0 var(--ink)}
+@media (prefers-reduced-motion: reduce){button{transition:none}}
 @media (max-width:720px){
   .hint{display:none}
   .legend{font-size:10px;padding:8px 10px}
   .legend .faces{display:none}
   .readout{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
-  button{min-width:44px;padding:5px 8px}
+  button{min-width:44px;padding:4px 8px}
 }
 @media (max-width:460px){
   .legend .row span{display:none}
@@ -83,21 +82,20 @@ button[aria-pressed="true"] em{color:var(--major3)}
 <body>
 
 <canvas id="stage" aria-label="Interactive Tonnetz torus. Drag to orbit, tap a node to hear a pitch, tap a triangle to hear its triad."></canvas>
-<div class="scan"></div>
 
 <header class="hud brand">
-  <h1>Tonnetz</h1>
+  <h1>Tonnetz<span>T²</span></h1>
   <p>12 pitch classes · 24 triads · on a torus</p>
 </header>
 
-<aside class="hud legend" aria-label="Legend">
-  <div class="row" style="color:var(--fifth)"><i></i><b style="font-weight:400;color:var(--ink)">perfect fifth</b><span>+7</span></div>
-  <div class="row" style="color:var(--minor3)"><i></i><b style="font-weight:400;color:var(--ink)">minor third</b><span>+3</span></div>
-  <div class="row" style="color:var(--major3)"><i></i><b style="font-weight:400;color:var(--ink)">major third</b><span>+4</span></div>
-  <div class="faces"><span><b style="background:rgba(70,150,255,.55)"></b>major</span><span><b style="background:rgba(255,92,207,.5)"></b>minor</span></div>
+<aside class="hud legend card" aria-label="Legend">
+  <div class="row" style="color:var(--fifth)"><i style="background:currentColor"></i><b style="font-weight:400;color:var(--ink)">perfect fifth</b><span>+7</span></div>
+  <div class="row" style="color:var(--minor3)"><i style="background:currentColor"></i><b style="font-weight:400;color:var(--ink)">minor third</b><span>+3</span></div>
+  <div class="row" style="color:var(--major3)"><i style="background:currentColor"></i><b style="font-weight:400;color:var(--ink)">major third</b><span>+4</span></div>
+  <div class="faces"><span><b style="background:var(--blue)"></b>major</span><span><b style="background:var(--pink)"></b>minor</span></div>
 </aside>
 
-<section class="hud readout" aria-live="polite">
+<section class="hud readout card" aria-live="polite">
   <div class="lbl">Current triad</div>
   <div id="chord">C<small>major</small></div>
   <div id="notes">C · E · G</div>
@@ -106,7 +104,7 @@ button[aria-pressed="true"] em{color:var(--major3)}
 
 <div class="hint">drag to orbit · scroll to zoom<br>tap a node or a triangle<br><kbd>P</kbd> <kbd>L</kbd> <kbd>R</kbd> <kbd>space</kbd> walk <kbd>U</kbd> unroll</div>
 
-<nav class="dock" aria-label="Controls">
+<nav class="dock card" aria-label="Controls">
   <button id="bP" title="Parallel: keep the fifth, flip the third (C ↔ Cm)"><b>P</b><em>parallel</em></button>
   <button id="bL" title="Leading-tone exchange (C ↔ Em)"><b>L</b><em>leading</em></button>
   <button id="bR" title="Relative (C ↔ Am)"><b>R</b><em>relative</em></button>
@@ -115,7 +113,7 @@ button[aria-pressed="true"] em{color:var(--major3)}
   <button id="bUnroll" aria-pressed="false" title="Unroll the torus to the flat Tonnetz"><b>▭</b><em>unroll</em></button>
   <button id="bSound" aria-pressed="true" title="Sound on/off"><b>♪</b><em>sound</em></button>
 </nav>
-<div id="tip" hidden></div>
+<div id="tip" class="card" hidden></div>
 
 <script>
 (() => {
@@ -147,7 +145,19 @@ function project(p) {
   const x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy, y1 = p[1];
   const y2 = y1 * cp - z1 * sp, z2 = y1 * sp + z1 * cp;
   const s = F / (z2 + D);
-  return { x: W / 2 + x1 * s, y: H / 2 - y2 * s, z: z2, s };
+  return { x: W / 2 + x1 * s, y: H / 2 - y2 * s, z: z2, s, c: [x1, y2, z2] };
+}
+function rotOnly(p) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy, y1 = p[1];
+  return [x1, y1 * cp - z1 * sp, y1 * sp + z1 * cp];
+}
+// surface normal in camera space (z < 0 means it faces the viewer)
+function camNormal(x, y) {
+  const u = TAU * x / NI, v = TAU * y / NJ, e = smooth(unroll);
+  const n = [Math.cos(v) * Math.cos(u) * (1 - e), Math.sin(v) * (1 - e), Math.cos(v) * Math.sin(u) * (1 - e) - e];
+  const l = Math.hypot(n[0], n[1], n[2]) || 1;
+  return rotOnly([n[0] / l, n[1] / l, n[2] / l]);
 }
 const P = (x, y) => project(surf(x, y));
 
@@ -155,8 +165,8 @@ const P = (x, y) => project(surf(x, y));
 const tris = [];
 for (let i = 0; i < NI; i++) for (let j = 0; j < NJ; j++) {
   const A = [i, j], B = [i + 1, j], C = [i, j + 1], Dd = [i + 1, j + 1];
-  tris.push({ v: [A, B, C], q: 'm', root: pitchAt(i, j) });         // root, +3, +7
-  tris.push({ v: [C, B, Dd], q: 'M', root: pitchAt(i, j + 1) });    // root, +4, +7
+  tris.push({ v: [A, B, C], types: [0, 2, 1], q: 'm', root: pitchAt(i, j) });        // root, +3, +7
+  tris.push({ v: [C, B, Dd], types: [2, 1, 0], q: 'M', root: pitchAt(i, j + 1) });   // root, +4, +7
 }
 for (const t of tris) {
   t.key = t.root + t.q;
@@ -165,14 +175,9 @@ for (const t of tris) {
   t.mk = t.v.map(([a, b]) => mod(a, NI) + ',' + mod(b, NJ));
   t.pitches = t.v.map(([a, b]) => pitchAt(a, b));
 }
-const edges = [];
-for (let i = 0; i <= NI; i++) for (let j = 0; j <= NJ; j++) {
-  const ghostCol = i === NI, ghostRow = j === NJ;
-  if (!ghostCol) edges.push({ a: [i, j], b: [i + 1, j], type: 0, ghost: ghostRow });          // fifth
-  if (!ghostRow) edges.push({ a: [i, j], b: [i, j + 1], type: 1, ghost: ghostCol });          // minor third
-  if (!ghostCol && !ghostRow) edges.push({ a: [i, j + 1], b: [i + 1, j], type: 2, ghost: false }); // major third
-}
-const EDGE_RGB = ['92,240,255', '255,92,207', '255,196,92'];
+// edge colours per interval axis: fifth (sage), minor third (rose), major third (butter), drawn a shade deeper than the legend so they read on pastel faces
+const EDGE_RGB = ['92,160,148', '214,120,150', '214,160,60'];
+const INK = '59,49,41';
 
 /* ---------- state ---------- */
 let current = { root: 0, q: 'M' };
@@ -198,7 +203,7 @@ function setTriad(c, op) {
 }
 function renderReadout() {
   const c = current;
-  document.getElementById('chord').innerHTML = NAMES[c.root] + '<small>' + (c.q === 'M' ? 'major' : 'minor') + '</small>';
+  document.getElementById('chord').innerHTML = NAMES[c.root] + (c.q === 'M' ? '<small>major' : '<small class="minor">minor') + '</small>';
   document.getElementById('notes').textContent = triPitches(c).map(p => NAMES[p]).join(' · ');
   const tail = history.slice(-8);
   document.getElementById('path').innerHTML = tail.map((h, k) =>
@@ -251,12 +256,6 @@ function playNote(p) {
   tone(60 + p, AC.currentTime + 0.01, 1.2, 0.16);
 }
 
-/* ---------- stars ---------- */
-const stars = Array.from({ length: 220 }, () => {
-  const a = Math.random() * TAU, b = Math.acos(2 * Math.random() - 1);
-  return { d: [Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a)], m: Math.random() };
-});
-
 /* ---------- render ---------- */
 const cv = document.getElementById('stage'), ctx = cv.getContext('2d');
 function resize() {
@@ -274,7 +273,10 @@ function sampleLine(a, b, n) {
   for (let k = 0; k <= n; k++) { const t = k / n; pts.push(P(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)); }
   return pts;
 }
-const depthA = z => Math.max(0.12, Math.min(1, 0.62 - z * 0.3));
+const LIGHT = (() => { const l = [-0.45, 0.65, -0.62], n = Math.hypot(...l); return l.map(v => v / n); })();
+const FACE = { M: [186, 212, 243], m: [248, 204, 215], on: [255, 220, 140] };
+const shadeRGB = (rgb, k, a = 1) => `rgba(${rgb.map(c => Math.round(Math.min(255, c * k))).join(',')},${a})`;
+const lift = (rgb, t) => rgb.map(c => c + (255 - c) * t);
 
 function frame(now) {
   // motion
@@ -296,33 +298,34 @@ function frame(now) {
     nextWalk = now + 1050;
   }
   F = Math.min(W, H) * 1.22 * zoom * (1 - 0.08 * smooth(unroll));
+  const e = smooth(unroll), ghostVis = e;
 
+  // paper + soft contact shadow
   ctx.globalCompositeOperation = 'source-over';
-  ctx.fillStyle = '#03050b'; ctx.fillRect(0, 0, W, H);
-  const g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.7);
-  g.addColorStop(0, 'rgba(40,60,140,0.22)'); g.addColorStop(0.5, 'rgba(60,20,90,0.08)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-
-  // stars (rotate with the camera, far away)
-  for (const s of stars) {
-    const p = project([s.d[0] * 40, s.d[1] * 40, s.d[2] * 40]);
-    if (p.z + D <= 1) continue;
-    const tw = 0.35 + 0.65 * Math.abs(Math.sin(now * 0.0007 + s.m * 20));
-    ctx.fillStyle = `rgba(180,210,255,${0.25 + 0.5 * s.m * tw})`;
-    ctx.fillRect(p.x, p.y, 1.2 + s.m, 1.2 + s.m);
+  ctx.fillStyle = '#efe5d3'; ctx.fillRect(0, 0, W, H);
+  const bg = ctx.createRadialGradient(W / 2, H * 0.42, 0, W / 2, H * 0.42, Math.max(W, H) * 0.65);
+  bg.addColorStop(0, 'rgba(255,251,242,0.85)'); bg.addColorStop(1, 'rgba(255,251,242,0)');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  const m = Math.min(W, H) * zoom;
+  if (e < 0.98) {
+    ctx.save();
+    ctx.translate(W / 2, H / 2 + m * 0.44); ctx.scale(1, 0.14);
+    const sh = ctx.createRadialGradient(0, 0, 0, 0, 0, m * 0.42);
+    sh.addColorStop(0, `rgba(${INK},${0.22 * (1 - e)})`); sh.addColorStop(1, `rgba(${INK},0)`);
+    ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(0, 0, m * 0.42, 0, TAU); ctx.fill();
+    ctx.restore();
   }
 
-  // nodes
   nodeP = [];
   for (let j = 0; j <= NJ; j++) { nodeP[j] = []; for (let i = 0; i <= NI; i++) nodeP[j][i] = P(i, j); }
 
   const curP = triPitches(current), curKey = current.root + current.q;
   const flashA = flashPitch == null ? 0 : Math.max(0, 1 - (now - flashT) / 1400);
-  const pulse = 0.5 + 0.5 * Math.sin(now * 0.006);
-  const sinceChange = (now - history[history.length - 1].t) / 500;
-  const burst = Math.max(0, 1 - sinceChange);
+  const pulse = 0.5 + 0.5 * Math.sin(now * 0.005);
+  const burst = Math.max(0, 1 - (now - history[history.length - 1].t) / 500);
+  const lw = s => Math.max(0.7, s / 160);
 
-  // triangles, back to front
+  // build faces with flat shading
   triDraw = tris.map(t => {
     const pts = [
       ...sampleLine(t.v[0], t.v[1], SEG_T).slice(0, -1),
@@ -330,111 +333,115 @@ function frame(now) {
       ...sampleLine(t.v[2], t.v[0], SEG_T).slice(0, -1),
     ];
     const a = nodeP[t.v[0][1]][t.v[0][0]], b = nodeP[t.v[1][1]][t.v[1][0]], c = nodeP[t.v[2][1]][t.v[2][0]];
-    const area = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
-    const cz = P(t.cx, t.cy).z;
-    return { t, pts, z: cz, front: area < 0, a, b, c };
-  }).sort((p, q) => q.z - p.z);
+    const cen = P(t.cx, t.cy);
+    const u1 = [b.c[0] - a.c[0], b.c[1] - a.c[1], b.c[2] - a.c[2]], u2 = [c.c[0] - a.c[0], c.c[1] - a.c[1], c.c[2] - a.c[2]];
+    let n = [u1[1] * u2[2] - u1[2] * u2[1], u1[2] * u2[0] - u1[0] * u2[2], u1[0] * u2[1] - u1[1] * u2[0]];
+    const nl = Math.hypot(...n) || 1; n = n.map(v => v / nl);
+    const toCam = [-cen.c[0], -cen.c[1], -D - cen.c[2]];
+    const front = n[0] * toCam[0] + n[1] * toCam[1] + n[2] * toCam[2] > 0;
+    if (!front) n = n.map(v => -v);
+    const lam = Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+    return { kind: 't', t, pts, z: cen.z, front, shade: (0.88 + 0.16 * lam) * (front ? 1 : 0.92) };
+  });
 
-  for (const d of triDraw) {
-    const t = d.t;
-    let al = depthA(d.z) * (d.front ? 1 : 0.45);
-    const active = t.key === curKey;
-    let fill;
-    if (active) {
-      fill = `rgba(255,214,140,${(0.32 + 0.22 * pulse + 0.4 * burst) * (d.front ? 1 : 0.6)})`;
+  // nodes join the same painter's list so the solid surface hides the far ones
+  const items = triDraw.slice();
+  for (let j = 0; j <= NJ; j++) for (let i = 0; i <= NI; i++) {
+    const ghost = i === NI || j === NJ;
+    if (ghost && ghostVis < 0.05) continue;
+    const p = nodeP[j][i];
+    items.push({ kind: 'n', p, pc: pitchAt(i, j), ghost, z: p.z - 0.09 });
+  }
+  items.sort((p, q) => q.z - p.z);
+
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (const it of items) {
+    if (it.kind === 't') {
+      const t = it.t, active = t.key === curKey;
+      let rgb = active ? lift(FACE.on, 0.12 * pulse + 0.35 * burst) : FACE[t.q];
+      if (!active && flashA && t.pitches.includes(flashPitch)) rgb = lift(rgb, 0.55 * flashA);
+      if (!active && hoverTri === t) rgb = lift(rgb, 0.4);
+      ctx.beginPath();
+      it.pts.forEach((p, k) => k ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+      ctx.closePath();
+      ctx.fillStyle = shadeRGB(rgb, it.shade);
+      ctx.strokeStyle = shadeRGB(rgb, it.shade); ctx.lineWidth = 1;   // seal hairline gaps between faces
+      ctx.fill(); ctx.stroke();
+      // the three sides, coloured by interval
+      for (let sIdx = 0; sIdx < 3; sIdx++) {
+        const seg = it.pts.slice(sIdx * SEG_T, sIdx * SEG_T + SEG_T).concat([it.pts[(sIdx * SEG_T + SEG_T) % it.pts.length]]);
+        const va = t.v[sIdx], vb = t.v[(sIdx + 1) % 3];
+        const hot = curP.includes(pitchAt(va[0], va[1])) && curP.includes(pitchAt(vb[0], vb[1]));
+        const ghostSide = (va[0] === NI && vb[0] === NI) || (va[1] === NJ && vb[1] === NJ);
+        const ga = ghostSide ? 0.35 + 0.65 * (1 - ghostVis) : 1;
+        ctx.beginPath();
+        seg.forEach((p, k) => k ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+        if (hot) {
+          ctx.strokeStyle = `rgba(${INK},1)`; ctx.lineWidth = 4.6 * lw(seg[0].s); ctx.stroke();
+          ctx.strokeStyle = `rgb(${EDGE_RGB[t.types[sIdx]]})`; ctx.lineWidth = 2.4 * lw(seg[0].s); ctx.stroke();
+        } else {
+          ctx.strokeStyle = `rgba(${EDGE_RGB[t.types[sIdx]]},${0.85 * ga})`; ctx.lineWidth = 1.5 * lw(seg[0].s); ctx.stroke();
+        }
+      }
     } else {
-      let base = t.q === 'M' ? 0.13 : 0.11;
-      if (flashA && t.pitches.includes(flashPitch)) base += 0.28 * flashA;
-      if (hoverTri === t) base += 0.18;
-      fill = t.q === 'M' ? `rgba(70,150,255,${base * al})` : `rgba(255,92,207,${base * al})`;
-    }
-    ctx.beginPath();
-    d.pts.forEach((p, k) => k ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
-    ctx.closePath();
-    ctx.fillStyle = fill; ctx.fill();
-  }
-
-  // edges (additive glow)
-  ctx.globalCompositeOperation = 'lighter';
-  ctx.lineCap = 'round';
-  const ghostVis = smooth(unroll);
-  for (const e of edges) {
-    if (e.ghost && ghostVis < 0.02) continue;
-    const pts = sampleLine(e.a, e.b, SEG_E);
-    const pa = pitchAt(e.a[0], e.a[1]), pb = pitchAt(e.b[0], e.b[1]);
-    const hot = curP.includes(pa) && curP.includes(pb);
-    for (let k = 0; k < SEG_E; k++) {
-      const p = pts[k], q = pts[k + 1];
-      let al = depthA((p.z + q.z) / 2) * (e.ghost ? ghostVis * 0.5 : 1);
-      ctx.strokeStyle = `rgba(${EDGE_RGB[e.type]},${(hot ? 0.95 : 0.42) * al})`;
-      ctx.lineWidth = (hot ? 2.6 : 1.1) * Math.max(0.6, p.s / 160);
-      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+      const { p, pc } = it;
+      const al = it.ghost ? Math.max(0.4, ghostVis) : 1;
+      const inChord = curP.includes(pc);
+      const isFlash = flashA > 0 && pc === flashPitch;
+      const isHover = hoverNode && hoverNode.pc === pc;
+      const hue = mod(pc * 7, 12) * 30;                 // colour wheel follows the circle of fifths
+      const rad = (inChord ? 12 : 9) * Math.max(0.55, p.s / 165) * (1 + 0.45 * flashA * isFlash + (inChord ? 0.2 * burst : 0));
+      ctx.globalAlpha = al;
+      // hard offset shadow: a chunky, printed feel
+      ctx.fillStyle = `rgba(${INK},0.9)`;
+      ctx.beginPath(); ctx.arc(p.x + rad * 0.12, p.y + rad * 0.2, rad, 0, TAU); ctx.fill();
+      ctx.fillStyle = inChord ? `hsl(${hue},85%,76%)` : `hsl(${hue},55%,${isHover ? 92 : 87}%)`;
+      ctx.strokeStyle = `rgb(${INK})`;
+      ctx.lineWidth = (inChord || isHover ? 2.4 : 1.6) * lw(p.s);
+      ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, TAU); ctx.fill(); ctx.stroke();
+      if (rad > 5.5) {
+        ctx.font = `500 ${Math.round(rad * 1.02)}px "DM Mono", ui-monospace, Menlo, monospace`;
+        ctx.fillStyle = `rgb(${INK})`;
+        ctx.fillText(NAMES[pc], p.x, p.y + 0.5);
+      }
+      ctx.globalAlpha = 1;
     }
   }
 
-  // trail of recent P/L/R moves
+  // trail of recent P/L/R moves, drawn only where the surface faces the viewer
   for (let h = Math.max(1, history.length - 6); h < history.length; h++) {
     const from = history[h - 1], to = history[h];
-    const age = history.length - 1 - h;
-    const fade = Math.max(0, 1 - age / 6);
+    const fade = Math.max(0, 1 - (history.length - 1 - h) / 6);
     const prog = Math.min(1, (now - to.t) / 450);
     for (const tn of tris) {
       if (tn.key !== to.root + to.q) continue;
       for (const tf of tris) {
         if (tf.key !== from.root + from.q) continue;
-        const shared = tf.mk.filter(k => tn.mk.includes(k)).length;
-        if (shared !== 2) continue;
+        if (tf.mk.filter(k => tn.mk.includes(k)).length !== 2) continue;
         let fx = tf.cx, fy = tf.cy;
         if (fx - tn.cx > 6) fx -= NI; if (fx - tn.cx < -6) fx += NI;
         if (fy - tn.cy > 2) fy -= NJ; if (fy - tn.cy < -2) fy += NJ;
         const n = 12, pts = [];
-        for (let k = 0; k <= n; k++) { const s = k / n * prog; pts.push(P(fx + (tn.cx - fx) * s, fy + (tn.cy - fy) * s)); }
-        for (let k = 0; k < n; k++) {
-          const p = pts[k], q = pts[k + 1];
-          ctx.strokeStyle = `rgba(255,220,150,${0.9 * fade * depthA(p.z)})`;
-          ctx.lineWidth = 2.2 * Math.max(0.6, p.s / 160);
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        for (let k = 0; k <= n; k++) {
+          const s = k / n * prog, x = fx + (tn.cx - fx) * s, y = fy + (tn.cy - fy) * s;
+          const pp = P(x, y); pp.vis = camNormal(x, y)[2] < 0.05; pts.push(pp);
         }
-        if (prog < 1) {
-          const head = pts[n];
-          ctx.fillStyle = 'rgba(255,240,200,0.9)';
-          ctx.beginPath(); ctx.arc(head.x, head.y, 4, 0, TAU); ctx.fill();
+        for (const [col, w] of [[`rgba(${INK},${fade})`, 4.2], [`rgba(255,247,226,${fade})`, 1.8]]) {
+          ctx.strokeStyle = col;
+          for (let k = 0; k < n; k++) {
+            const p = pts[k], q = pts[k + 1];
+            if (!p.vis || !q.vis) continue;
+            ctx.lineWidth = w * lw(p.s);
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          }
+        }
+        const head = pts[n];
+        if (prog < 1 && head.vis) {
+          ctx.fillStyle = `rgb(${INK})`; ctx.beginPath(); ctx.arc(head.x, head.y, 5, 0, TAU); ctx.fill();
+          ctx.fillStyle = '#ffd682'; ctx.beginPath(); ctx.arc(head.x, head.y, 3, 0, TAU); ctx.fill();
         }
       }
-    }
-  }
-
-  // nodes, back to front
-  const nodes = [];
-  for (let j = 0; j <= NJ; j++) for (let i = 0; i <= NI; i++) {
-    const ghost = i === NI || j === NJ;
-    if (ghost && ghostVis < 0.05) continue;
-    nodes.push({ i, j, p: nodeP[j][i], pc: pitchAt(i, j), ghost });
-  }
-  nodes.sort((a, b) => b.p.z - a.p.z);
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  for (const n of nodes) {
-    const { p, pc } = n;
-    const al = depthA(p.z) * (n.ghost ? ghostVis * 0.6 : 1);
-    const inChord = curP.includes(pc);
-    const isFlash = flashA > 0 && pc === flashPitch;
-    const isHover = hoverNode && hoverNode.pc === pc;
-    const hue = mod(pc * 7, 12) * 30;                 // colour wheel follows the circle of fifths
-    const rad = (inChord ? 11 : 8.5) * Math.max(0.55, p.s / 165) * (1 + 0.5 * flashA * isFlash + (inChord ? 0.25 * burst : 0));
-    ctx.globalCompositeOperation = 'lighter';
-    const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad * 3);
-    glow.addColorStop(0, `hsla(${hue},100%,65%,${(inChord ? 0.55 : 0.22) * al + (isFlash ? 0.5 * flashA : 0)})`);
-    glow.addColorStop(1, 'hsla(0,0%,0%,0)');
-    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y, rad * 3, 0, TAU); ctx.fill();
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = inChord ? `rgba(255,236,196,${0.35 + 0.65 * al})` : `rgba(6,10,22,${0.55 + 0.4 * al})`;
-    ctx.strokeStyle = `hsla(${hue},100%,${inChord ? 80 : 66}%,${al})`;
-    ctx.lineWidth = isHover ? 2.4 : 1.4;
-    ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, TAU); ctx.fill(); ctx.stroke();
-    if (rad > 5.5) {
-      ctx.font = `500 ${Math.round(rad * 1.05)}px "IBM Plex Mono", ui-monospace, Menlo, monospace`;
-      ctx.fillStyle = inChord ? `rgba(20,12,0,${0.4 + 0.6 * al})` : `rgba(225,240,255,${al})`;
-      ctx.fillText(NAMES[pc], p.x, p.y + 0.5);
     }
   }
   requestAnimationFrame(frame);
